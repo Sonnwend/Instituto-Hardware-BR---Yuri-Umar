@@ -29,8 +29,6 @@ Palavras visualmente ou sonoramente semelhantes nem sempre possuem o mesmo signi
 - **pytest:** execução dos testes automatizados.
 
 ## 4. Organização do projeto
-
-```text
 Mano-Hermana/
 │
 ├── src/
@@ -39,6 +37,7 @@ Mano-Hermana/
 │       ├── analyzer.py
 │       ├── config.py
 │       ├── llm.py
+│       ├── logger.py
 │       └── prompt.py
 │
 ├── tests/
@@ -47,52 +46,42 @@ Mano-Hermana/
 │   └── test_llm.py
 │
 ├── app.py
+├── Dockerfile
+├── .dockerignore
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 ├── README.md
 └── RELATORIO_EXECUCAO.md
-```
-
 ### Responsabilidade dos módulos
 
-| Arquivo | Responsabilidade |
-|---|---|
-| `app.py` | Inicializa a interface e recebe as perguntas do usuário. |
-| `analyzer.py` | Valida as perguntas, organiza o histórico e coordena a análise. |
-| `config.py` | Carrega e valida as configurações necessárias para acessar a LLM. |
-| `llm.py` | Realiza as solicitações ao modelo de linguagem. |
-| `prompt.py` | Define as instruções que orientam o comportamento linguístico da LLM. |
-| `tests/` | Contém os testes automatizados dos módulos principais. |
+"app.py" Inicializa a interface e recebe os prompts.
+"analyzer.py" Valida as perguntas, organiza o histórico e coordena a análise.
+"config.py" Carrega e valida as configurações para o acesso ao modelo.
+"llm.py" Realiza as solicitações ao modelo.
+"prompt.py" Define as instruções que orientam o comportamento do modelo.
+"tests/" Contém os testes automatizados dos módulos principais.
 
 ## 5. Instalação
 
 Clone o repositório:
-
-```bash
-git clone URL_DO_REPOSITORIO
-cd Mano-Hermana
-```
+git clone https://github.com/Sonnwend/Instituto-Hardware-BR---Yuri-Umar.git Mano-Hermana cd Mano-Hermana
 
 Crie e ative um ambiente virtual.
 
 No Windows PowerShell:
-
-```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-```
 
 Instale as dependências:
 
 python -m pip install -r requirements.txt
 
-
 ## 6. Configuração
 
 O projeto utiliza variáveis de ambiente para configurar o acesso à LLM.
 
-Crie um arquivo chamado `.env` na raiz do projeto, utilizando `.env.example` como referência.
+Crie um arquivo chamado ".env" na raiz do projeto, utilizando ".env.example" como referência.
 
 Exemplo:
 
@@ -112,9 +101,9 @@ As variáveis possuem as seguintes funções:
 - `LLM_TIMEOUT`: tempo máximo de espera pela resposta, em segundos.
 - `LLM_TEMPERATURE`: parâmetro que controla a variabilidade das respostas.
 
-**Atenção:** o serviço institucional de LLM está disponível somente no ambiente de rede autorizado, como o Devel. A execução fora desse ambiente depende de um endpoint acessível e de credenciais válidas.
+ACHTUNG!!! NUNCA publique o arquivo .env no GitHub.
 
-Nunca publique credenciais ou arquivos `.env` no GitHub.
+ O serviço institucional de LLM está disponível somente no ambiente de rede autorizado, a execução fora de tal ambiente requer um endpoint acessível e credenciais válidas.
 
 ## 7. Execução
 
@@ -156,6 +145,41 @@ As credenciais de acesso devem ser fornecidas por variáveis de ambiente e não 
 
 A configuração de comunicação com o serviço institucional possui particularidades de TLS próprias desse ambiente. Ela não deve ser reproduzida automaticamente em aplicações de produção ou em serviços externos.
 
-## 11. Licença
+## 11. Registro de eventos
+
+O projeto utiliza a biblioteca logging do Python para registrar eventos relevantes durante a execução.
+
+Os registros incluem:
+
+Início de solicitações à LLM.
+Recebimento de respostas.
+Falhas de autenticação.
+Problemas de conexão.
+Excesso do tempo limite de comunicação.
+Respostas vazias ou inválidas.
+
+Os logs auxiliam na identificação de problemas sem registrar deliberadamente o conteúdo das conversas ou as credenciais utilizadas.
+
+## 12. Versões do ambiente
+
+Versões utilizadas durante o desenvolvimento e os testes:
+
+Python: 3.15.0rc3 (experimental)
+Gradio: 6.32.0
+OpenAI Python SDK: 2.8.1
+python-dotenv: 1.2.4
+pytest: 9.2.0
+
+As versões das bibliotecas estão especificadas no arquivo requirements.txt para facilitar a reprodução do ambiente.
+
+## 13. Segurança
+
+As credenciais de acesso devem ser fornecidas por variáveis de ambiente e não devem ser incluídas no código-fonte ou no repositório público.
+
+A implementação atual utiliza verify=False no cliente HTTP para contornar particularidades de certificado TLS do ambiente institucional. Isso desativa a verificação do certificado do servidor e, portanto, não deve ser utilizado indiscriminadamente em redes públicas ou aplicações de produção.
+
+O arquivo .gitignore exclui arquivos de configuração local, ambientes virtuais e outros arquivos que não devem integrar o repositório.
+
+## 14. Licença
 
 Projeto desenvolvido para fins acadêmicos.
