@@ -1,6 +1,6 @@
-# Mão Hermana 🇧🇷 🇦🇷
+Mão Hermana 🇧🇷🇦🇷
 
-O Mão Hermana é um assistente linguístico que utiliza inteligência artificial para analisar palavras e expressões em português brasileiro e o espanhol, identificando falsos cognatos, cognatos verdadeiros e diferenças de significado entre os idiomas.
+Hola, todo? O Mão Hermana é um assistente linguístico que utiliza inteligência artificial para analisar palavras e expressões entre o português brasileiro e o espanhol, identificando falsos cognatos, cognatos verdadeiros e diferenças de significado entre os idiomas.
 
 O projeto foi desenvolvido em Python e utiliza uma LLM acessada por meio de uma API compatível com a OpenAI.
 
@@ -53,7 +53,7 @@ Mano-Hermana/
 ├── .gitignore
 ├── README.md
 └── RELATORIO_EXECUCAO.md
-### Responsabilidade dos módulos
+## Responsabilidade dos módulos
 
 "app.py" Inicializa a interface e recebe os prompts.
 "analyzer.py" Valida as perguntas, organiza o histórico e coordena a análise.
