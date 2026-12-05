@@ -1,4 +1,4 @@
-# Relatório de Execução — Mão Hermana
+# Relatório de Execução Mão Hermana
 
 ## 1. Apresentação do projeto
 
