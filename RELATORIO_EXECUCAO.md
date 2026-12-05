@@ -48,16 +48,14 @@ Para orientar esse comportamento, foi elaborado um prompt de sistema com instru�
 
 ## 5. Tecnologias e ferramentas
 
-| Tecnologia | Utilização |
-|---|---|
-| Python | Desenvolvimento da aplicação. |
-| Gradio | Construção da interface de interação. |
-| OpenAI Python SDK | Comunicação com a API compatível com o padrão OpenAI. |
-| Qwen 3.5 9B Q4_K_M | Modelo de linguagem utilizado no ambiente institucional. |
-| python-dotenv | Carregamento de variáveis de ambiente. |
-| pytest | Testes automatizados. |
-| Git e GitHub | Controle de versão e armazenamento do código. |
-| logging | Registro de eventos e erros da aplicação. |
+Python: Desenvolvimento
+Gradio: Interface de interação
+OpenAI Python SDK: Comunicação com a API
+Qwen 3.5 9B Q4_K_M: Modelo utilizado
+python-dotenv: Carregamento de váriaveis do ambiente
+pytest: Testes
+Git/GitHub: Controle de versão e armazenamento
+logging: Registro de eventos e erros.
 
 A aplicação utiliza uma API compatível com o formato de comunicação do SDK da OpenAI. O acesso ao modelo ocorre por meio de um endpoint institucional.
 
@@ -162,13 +160,7 @@ Foram desenvolvidos testes para:
 - Tratamento de respostas vazias ou inválidas.
 - Funcionamento da comunicação simulada com o cliente da LLM.
 
-A suíte atual contém **12 casos de teste**, executados com sucesso.
-
-Resultado da última execução:
-
-```text
-12 passed
-```
+A suíte atual contém 12 casos de teste, executados com sucesso.
 
 Os testes utilizam recursos de simulação (*mocking*) para substituir a comunicação real com a API. Dessa maneira, é possível verificar a lógica dos módulos sem depender da disponibilidade do serviço institucional.
 
@@ -197,22 +189,18 @@ Também foram utilizadas tags para identificar as etapas de desenvolvimento:
 
 - `p0-basico`: entrega da etapa básica.
 - `p0-intermediario`: entrega da etapa intermediária.
-
-A tag `p0-avancado` será utilizada para identificar a versão final da etapa avançada.
+- `p0-avancado` entrega da etapa avançada.
 
 ## 10. Ambiente de desenvolvimento e dependências
 
 O projeto foi desenvolvido em ambiente virtual Python, utilizando versões específicas das principais bibliotecas.
 
 Versões utilizadas:
-
-| Componente | Versão |
-|---|---|
-| Python | 3.15.0rc3 |
-| Gradio | 6.32.0 |
-| OpenAI Python SDK | 2.8.1 |
-| python-dotenv | 1.2.4 |
-| pytest | 9.2.0 |
+Python: 3.15.0rc3
+Gradio: 6.32.0
+OpenAI Python SDK: 2.8.1
+python-dotenv: 1.2.4
+pytest: 9.2.0
 
 As dependências estão declaradas no arquivo `requirements.txt`, com versões fixadas para facilitar a reprodução do ambiente.
 
