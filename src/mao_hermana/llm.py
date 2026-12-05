@@ -5,14 +5,6 @@ from openai import OpenAI
 from .config import get_config
 from .logger import logger
 
-
-import openai
-from openai import OpenAI
-
-from .config import get_config
-from .logger import logger
-
-
 def generate_response(messages):
     """
     Envia as mensagens para a LLM e retorna sua resposta.
