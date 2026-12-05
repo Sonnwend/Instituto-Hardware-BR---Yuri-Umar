@@ -39,3 +39,24 @@ def test_config_rejeita_timeout_invalido(monkeypatch):
 
     with pytest.raises(ValueError):
         get_config()
+
+
+def test_config_rejeita_timeout_negativo(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "teste")
+    monkeypatch.setenv("LLM_BASE_URL", "https://exemplo.com/v1")
+    monkeypatch.setenv("LLM_MODEL", "modelo-teste")
+    monkeypatch.setenv("LLM_TIMEOUT", "-10")
+
+    with pytest.raises(ValueError, match="timeout"):
+        get_config()
+
+
+def test_config_rejeita_temperatura_fora_do_intervalo(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "teste")
+    monkeypatch.setenv("LLM_BASE_URL", "https://exemplo.com/v1")
+    monkeypatch.setenv("LLM_MODEL", "modelo-teste")
+    monkeypatch.setenv("LLM_TEMPERATURE", "2.5")
+
+    with pytest.raises(ValueError, match="temperatura"):
+        get_config()
+
