@@ -1,6 +1,6 @@
 Mão Hermana 🇧🇷🇦🇷
 
-Hola, todo? O Mão Hermana é um assistente linguístico que utiliza inteligência artificial para analisar palavras e expressões entre o português brasileiro e o espanhol, identificando falsos cognatos, cognatos verdadeiros e diferenças de significado entre os idiomas.
+Hola, todo tranqui? O Mão Hermana é um assistente linguístico que utiliza inteligência artificial para analisar palavras e expressões entre o português brasileiro e o espanhol, identificando falsos cognatos, cognatos verdadeiros e diferenças de significado entre os idiomas.
 
 O projeto foi desenvolvido em Python e utiliza uma LLM acessada por meio de uma API compatível com a OpenAI.
 
