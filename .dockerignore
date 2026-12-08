@@ -2,4 +2,6 @@
 .git/
 __pycache__/
 *.pyc
-.env
+.env*
+.pytest_cache/
+.vscode/

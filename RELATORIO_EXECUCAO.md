@@ -202,9 +202,7 @@ OpenAI Python SDK: 2.8.1
 python-dotenv: 1.2.4
 pytest: 9.2.0
 
-As dependências estão declaradas no arquivo `requirements.txt`, com versões fixadas para facilitar a reprodução do ambiente.
-
-O arquivo `.env.example` apresenta um modelo de configuração sem credenciais reais. Cada usuário deve preencher seu próprio arquivo `.env` com os dados de acesso ao serviço de LLM escolhido.
+O arquivo ".env.example" apresenta um modelo de configuração sem credenciais reais. Cada usuário deve preencher seu próprio arquivo ".env" com os dados de acesso ao serviço de LLM escolhido.
 
 ## 11. Segurança e particularidades do ambiente institucional
 

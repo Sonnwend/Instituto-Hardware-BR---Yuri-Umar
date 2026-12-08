@@ -1,11 +1,13 @@
-
 FROM python:3.12-slim
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir gradio==6.32.0 openai
+COPY requirements.txt /app/requirements.txt
+
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py /app/app.py
+COPY src/ /app/src/
 
 EXPOSE 8080
 
